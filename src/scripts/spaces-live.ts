@@ -57,6 +57,7 @@ export function applyLive(spaces: LiveSpace[], cfg: LiveConfig, root: Document =
       box.replaceChildren(
         ...Object.entries(live.priceByDay).map(([day, price]) => {
           const em = document.createElement('em');
+          em.dataset.day = day;
           em.textContent = fill(cfg.strings['spaces.card.special'], { date: dayList([Number(day)]), price: money(price) });
           return em;
         }),
@@ -69,8 +70,30 @@ export function applyLive(spaces: LiveSpace[], cfg: LiveConfig, root: Document =
   root.querySelectorAll<HTMLElement>('article.space').forEach((a) => a.classList.toggle('is-first', a === visible[0]));
 }
 
+interface AvailSpace { number: string; days: { date: string; available: boolean }[] }
+
+/** Deja en cada ficha solo los días libres: en «Disponible: …» y en los precios especiales. */
+export function applyFreeDays(spaces: AvailSpace[], cfg: LiveConfig, root: Document = document) {
+  const list = new Intl.ListFormat(cfg.locale, { style: 'long', type: 'conjunction' });
+  const byNumber = new Map(spaces.map((s) => [s.number, s]));
+  root.querySelectorAll<HTMLElement>('article.space[data-space]').forEach((el) => {
+    const info = byNumber.get(el.dataset.space || '');
+    if (!info) return;
+    const dayOf = (date: string) => Number(date.slice(8, 10));
+    const free = info.days.filter((d) => d.available).map((d) => dayOf(d.date));
+    const line = el.querySelector('.js-days');
+    // Sin ningún día libre la línea se oculta (ficha «Sin disponibilidad»), no hace falta reescribirla.
+    if (line && free.length) {
+      const days = fill(cfg.strings['spaces.days.fmt'], { days: list.format(free.map((d) => (cfg.lang === 'de' ? `${d}.` : String(d)))) });
+      line.textContent = fill(cfg.strings['spaces.card.days'], { days });
+    }
+    el.querySelectorAll<HTMLElement>('.js-special em').forEach((em) => {
+      if (!free.includes(Number(em.dataset.day))) em.remove();
+    });
+  });
+}
+
 /** Marca como «Sin disponibilidad» los espacios que no tienen ningún día libre (o ningún día). */
-interface AvailSpace { number: string; days: { available: boolean }[] }
 export function applySoldOut(spaces: AvailSpace[], root: Document = document) {
   const soldOut = new Set(spaces.filter((s) => s.days.every((d) => !d.available)).map((s) => s.number));
   root.querySelectorAll<HTMLElement>('[data-space]').forEach((el) => {
@@ -82,19 +105,23 @@ export function applySoldOut(spaces: AvailSpace[], root: Document = document) {
 }
 
 const cfgEl = document.getElementById('spaces-live-config');
-if (cfgEl) {
-  const cfg = JSON.parse(cfgEl.textContent || '{}') as LiveConfig;
-  fetch('/api/spaces')
-    .then((r) => r.json())
-    .then((data) => {
-      if (data?.ok && Array.isArray(data.spaces) && data.spaces.length) applyLive(data.spaces, cfg);
-    })
-    .catch(() => {});
-}
+const cfg = cfgEl ? (JSON.parse(cfgEl.textContent || '{}') as LiveConfig) : null;
 
-fetch('/api/space-availability')
-  .then((r) => r.json())
-  .then((data) => {
-    if (data?.ok && Array.isArray(data.spaces)) applySoldOut(data.spaces);
+const live = cfg
+  ? fetch('/api/spaces')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.ok && Array.isArray(data.spaces) && data.spaces.length) applyLive(data.spaces, cfg);
+      })
+      .catch(() => {})
+  : Promise.resolve();
+
+// Las dos consultas salen a la vez, pero lo reservado se aplica siempre después:
+// si no, /api/spaces podría volver a escribir todos los días de venta encima.
+Promise.all([fetch('/api/space-availability').then((r) => r.json()), live])
+  .then(([data]) => {
+    if (!data?.ok || !Array.isArray(data.spaces)) return;
+    if (cfg) applyFreeDays(data.spaces, cfg);
+    applySoldOut(data.spaces);
   })
   .catch(() => {});

@@ -234,7 +234,7 @@ const jsonLd = JSON.stringify({
               <span>{t('spaces.card.perday')}</span>
               <div class="js-special">
                 {special.map((p) => (
-                  <em>{fill(t('spaces.card.special'), { date: dayList([p.day]), price: money(spacePriceForDay(s, p.day)) })}</em>
+                  <em data-day={p.day}>{fill(t('spaces.card.special'), { date: dayList([p.day]), price: money(spacePriceForDay(s, p.day)) })}</em>
                 ))}
               </div>
             </div>
