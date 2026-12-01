@@ -85,11 +85,10 @@ export async function spaceCheckout(body: Record<string, unknown>, url: URL): Pr
       return json({ ok: true, mode: 'demo', locator, persisted: airtableEnabled(), paid: false, date, space: { number: space.number, slug: space.slug }, quote: { total, currency: 'EUR' }, catering: catering ? { guests: catering.guests, total: catering.guests * catering.unitPrice } : null });
     }
 
-    const locator = await newLocator();
     const order = newOrder();
     const bookPath = pagePath('book', c.lang);
-    const held = await placeHold({ ...booking, locator });
-    if (!held) return json({ ok: false, error: 'sin-disponibilidad' }, 409);
+    const locator = await placeHold({ ...booking, locator: await newLocator() });
+    if (!locator) return json({ ok: false, error: 'sin-disponibilidad' }, 409);
 
     const cut = (v: string, n: number) => v.slice(0, n);
     const payment = buildPayment({

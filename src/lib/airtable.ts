@@ -660,17 +660,50 @@ export async function findBooking(locator: string): Promise<HeldBooking | null> 
 }
 
 /**
- * Bloquea la habitación FALLAS.holdMinutes minutos. Devuelve false si otra
- * persona la tenía ya (o la ha bloqueado en el mismo instante).
+ * Dos reservas casi a la vez pueden calcular el mismo número (`newLocator` mira
+ * lo que hay antes de que la otra haya guardado nada). El pago se confirma
+ * buscando por ese número, así que no puede repetirse: con el registro ya
+ * creado se vuelve a mirar y, si otro lo lleva, se cambia el propio. Quien lo
+ * creó después ve siempre al primero, así que nunca se quedan los dos con él.
+ * La espera al azar evita que ambos vuelvan a coger el mismo número nuevo.
+ */
+async function claimLocator(id: string, locator: string): Promise<string> {
+  let current = locator;
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    const same = await listAll(TABLE.bookings, { filterByFormula: `{Localizador}='${current}'`, 'fields[]': 'Localizador' });
+    if (!same.some((r) => r.id !== id)) return current;
+    console.warn(`[airtable] localizador repetido (${current}); se cambia`);
+    await new Promise((resolve) => setTimeout(resolve, Math.random() * 500 * attempt));
+    current = await newLocator();
+    await airtable(`${encodeURIComponent(TABLE.bookings)}/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: { Localizador: current } }),
+    });
+  }
+  throw new AirtableError('No se ha podido generar un localizador único', 503);
+}
+
+/**
+ * Bloquea la habitación FALLAS.holdMinutes minutos. Devuelve el localizador
+ * definitivo (puede no ser el que se pidió: ver `claimLocator`), o null si
+ * otra persona la tenía ya (o la ha bloqueado en el mismo instante).
  *
  * Dos clientes pueden llegar aquí a la vez y ver la habitación libre; por eso
  * después de crear el bloqueo se vuelve a mirar quién lo tiene: gana el
  * registro más antiguo (a igualdad, el de menor localizador) y el otro se
  * cancela al momento.
  */
-export async function placeHold(input: Omit<BookingCreate, 'paid' | 'hold'>): Promise<boolean> {
-  const { locator } = await createBooking({ ...input, paid: false, hold: true });
-  if (!airtableEnabled()) return true;
+export async function placeHold(input: Omit<BookingCreate, 'paid' | 'hold'>): Promise<string | null> {
+  const created = await createBooking({ ...input, paid: false, hold: true });
+  if (!airtableEnabled()) return created.locator;
+  let locator: string;
+  try {
+    locator = await claimLocator(created.id, created.locator);
+  } catch (err) {
+    // Sin número propio no se puede cobrar: se libera el bloqueo recién creado.
+    await cancelBooking(created.id).catch(() => {});
+    throw err;
+  }
 
   // Balcón: enlace `Habitacion` y `cupo` unidades; espacio: enlace `Espacio` y 1 unidad.
   const field = input.room ? 'Habitacion' : 'Espacio';
@@ -690,10 +723,10 @@ export async function placeHold(input: Omit<BookingCreate, 'paid' | 'hold'>): Pr
     );
   const winners = sameTarget.slice(0, cupo);
   const mine = sameTarget.find((r) => r.fields['Localizador'] === locator);
-  if (mine && winners.some((w) => w.id === mine.id)) return true;
+  if (mine && winners.some((w) => w.id === mine.id)) return locator;
 
   if (mine) await cancelBooking(mine.id);
-  return false;
+  return null;
 }
 
 /** El pago se ha confirmado: el bloqueo pasa a reserva pagada. Si Airtable

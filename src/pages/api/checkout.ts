@@ -170,13 +170,12 @@ export const POST: APIRoute = async ({ request, url }) => {
     // notificación del banco usa este mismo localizador al crear la reserva
     // definitiva. Los datos de la reserva viajan en DS_MERCHANT_MERCHANTDATA
     // (firmado por Redsys y devuelto tal cual al confirmar el pago).
-    const locator = await newLocator();
     const order = newOrder();
     const bookPath = pagePath('book', lang);
 
     // Bloqueo de la habitación mientras el cliente paga (FALLAS.holdMinutes):
     // otra persona la ve "ya reservada" y no puede pagarla a la vez.
-    const held = await placeHold({
+    const locator = await placeHold({
       date,
       room,
       guests,
@@ -188,9 +187,9 @@ export const POST: APIRoute = async ({ request, url }) => {
       country: country || undefined,
       notes: notes || undefined,
       lang,
-      locator,
+      locator: await newLocator(),
     });
-    if (!held) return json({ ok: false, error: 'sin-disponibilidad' }, 409);
+    if (!locator) return json({ ok: false, error: 'sin-disponibilidad' }, 409);
 
     const cut = (v: string, n: number) => v.slice(0, n);
 
