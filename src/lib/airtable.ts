@@ -240,11 +240,26 @@ let spacesFailedAt = 0;
  * datos de ejemplo. Un fallo no se reintenta enseguida para no gastar llamadas
  * de la API de Airtable, que tienen límite mensual.
  */
-export async function getSpaceRows(): Promise<SpaceRow[] | null> {
+export async function getSpaceRows(opts: { fresh?: boolean } = {}): Promise<SpaceRow[] | null> {
   if (!airtableEnabled()) return null;
+  const load = async () => (await listAll(TABLE.spaces)).map(mapSpaceRow);
+  // `fresh` (reservar y confirmar un pago): se lee en directo, para que un día
+  // que el hotel acaba de quitar no se pueda vender con la copia guardada. Si
+  // la lectura falla, se sigue por el camino de siempre (copia guardada).
+  if (opts.fresh) {
+    try {
+      const rows = await load();
+      memo.set('spaces', { at: Date.now(), value: Promise.resolve(rows) });
+      lastGood.set('spaces', { at: Date.now(), value: rows });
+      spacesFailedAt = 0;
+      return rows;
+    } catch (err) {
+      console.warn('[airtable] no se pudo leer en directo la tabla Espacios →', err instanceof Error ? err.message : err);
+    }
+  }
   if (Date.now() - spacesFailedAt < SPACES_RETRY_MS) return null;
   try {
-    return await cached('spaces', SPACES_TTL_MS, async () => (await listAll(TABLE.spaces)).map(mapSpaceRow));
+    return await cached('spaces', SPACES_TTL_MS, load);
   } catch (err) {
     spacesFailedAt = Date.now();
     console.warn('[airtable] no se pudo leer la tabla Espacios; se usan los datos de ejemplo →', err instanceof Error ? err.message : err);

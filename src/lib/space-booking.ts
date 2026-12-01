@@ -56,7 +56,7 @@ export async function spaceCheckout(body: Record<string, unknown>, url: URL): Pr
   const c = customer.data;
 
   try {
-    const space = await getSpace(str(body.spaceSlug).slice(0, 40));
+    const space = await getSpace(str(body.spaceSlug).slice(0, 40), { fresh: true });
     if (!space) return json({ ok: false, error: 'habitacion' }, 400);
     // Con Airtable conectado hace falta el registro del espacio para enlazar la
     // reserva: si la tabla `Espacios` aún no existe, no se puede vender.
@@ -161,7 +161,7 @@ export async function spaceNotification(params: Record<string, string>, m: Recor
     const existing = m.locator ? await findBooking(m.locator) : null;
     if (existing?.estado === 'confirmada') return ok('duplicada');
 
-    const space = await getSpace(m.spaceSlug ?? '');
+    const space = await getSpace(m.spaceSlug ?? '', { fresh: true });
     const spacePrice = space && isSpaceDate(space, date) ? priceForSpaceDate(space, date) : 0;
     // Catering: comensales y precio por persona tal como se cobraron (van en los datos firmados del pago).
     const cg = Number(m.cat);

@@ -331,8 +331,8 @@ function init() {
       if (data.error === 'datos') {
         mark(data.fields || []);
         setErr('space-err-details', T['book.details.err.fields']);
-      } else if (data.error === 'sin-disponibilidad') {
-        // Ese día se acaba de ocupar: se tacha y se avisa con el cuadro.
+      } else if (data.error === 'sin-disponibilidad' || data.error === 'fecha') {
+        // Ese día se acaba de ocupar o el hotel lo ha quitado: se tacha y se avisa con el cuadro.
         const day = offer!.days.find((d) => d.date === selected!.date);
         if (day) day.available = false;
         selected = null;

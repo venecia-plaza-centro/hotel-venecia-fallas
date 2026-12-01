@@ -100,8 +100,9 @@ export function mergeSpaceRows(rows: SpaceRow[] | null): Space[] {
   return out.sort((a, b) => a.order - b.order);
 }
 
-export async function getSpaces(): Promise<Space[]> {
-  return mergeSpaceRows(await getSpaceRows());
+/** `fresh` = leer Airtable en directo (al reservar y al confirmar un pago). */
+export async function getSpaces(opts: { fresh?: boolean } = {}): Promise<Space[]> {
+  return mergeSpaceRows(await getSpaceRows(opts));
 }
 
 /** Comensales del catering: del mínimo (10, o 8 en el 602) hasta el aforo del espacio. */
@@ -133,6 +134,6 @@ export function isSpaceDate(s: Space, date: string): boolean {
 /** Precio del espacio en una fecha ISO concreta. */
 export const priceForSpaceDate = (s: Space, date: string) => spacePriceForDay(s, Number(date.slice(8, 10)));
 
-export async function getSpace(slug: string): Promise<Space | undefined> {
-  return (await getSpaces()).find((s) => s.slug === slug);
+export async function getSpace(slug: string, opts: { fresh?: boolean } = {}): Promise<Space | undefined> {
+  return (await getSpaces(opts)).find((s) => s.slug === slug);
 }
