@@ -51,3 +51,13 @@ const leadHtml = lead?.replace(/\{br\}/g, '<br class="lead-br">').replace(
     </a>
   )}
 </section>
+
+<script>
+  // Botones dorados de la cabecera: al pulsarlos se quedan oscuros un instante (ver .is-gold en global.css).
+  document.querySelectorAll<HTMLElement>('.hero-pills.is-gold .hero-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pill.classList.add('is-pressed');
+      setTimeout(() => pill.classList.remove('is-pressed'), 450);
+    });
+  });
+</script>

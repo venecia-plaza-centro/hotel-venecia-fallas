@@ -280,6 +280,11 @@ h1, h2, h3 { font-family: var(--ff-display); font-weight: 700; line-height: 1.15
   transition: background .25s, color .25s, transform .25s;
 }
 .hero-pill:hover { background: var(--gold); color: #fff; transform: translateY(-1px); }
+/* Variante dorada: rellenas en reposo y, al pulsarlas, con el aspecto oscuro de la normal.
+   El cambio es instantáneo (sin transición) para que se vea aunque el clic sea muy corto. */
+.hero-pills.is-gold .hero-pill { background: var(--gold); }
+.hero-pills.is-gold .hero-pill:active,
+.hero-pills.is-gold .hero-pill.is-pressed { background: rgba(14, 22, 42, .4); transition: none; }
 
 /* Cabeceras sin foto: fondo de azulejos valencianos (estrella de ocho puntas,
    flor central y pétalos en las esquinas, azul y oro sobre el azul marino).
