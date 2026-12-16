@@ -437,6 +437,9 @@ h1, h2, h3 { font-family: var(--ff-display); font-weight: 700; line-height: 1.15
 /* Enlace de dos líneas (una palabra bajo la otra), centradas. */
 .nav-links a.nav-stacked { text-align: center; line-height: 1.15; padding-bottom: 3px; }
 .nav-links a:hover::after { transform: scaleX(1); }
+/* La página en la que se está queda marcada en el menú: en dorado y subrayada. */
+.nav-links a[aria-current="page"] { color: var(--gold); }
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); height: 2px; }
 .nav-right { display: flex; align-items: center; gap: 16px; }
 /* Botón "Reservar" del header, más pequeño que un .btn normal. */
 .nav-right .btn { padding: 10px 18px; font-size: 11px; }
@@ -554,6 +557,7 @@ h1, h2, h3 { font-family: var(--ff-display); font-weight: 700; line-height: 1.15
   padding: 11px 0; letter-spacing: .01em; transition: color .2s; opacity: 0;
 }
 .mobile-nav > a:hover { color: var(--gold); }
+.mobile-nav > a[aria-current="page"] { color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .mobile-nav a.mobile-nav-cta {
   font-family: var(--ff-body); font-size: 13px; font-weight: 700; letter-spacing: .08em;
   text-transform: uppercase; color: #fff; background: var(--gold);

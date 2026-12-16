@@ -47,7 +47,7 @@ const bookHref = pageId === 'spaces' ? '#espacios-vistazo' : pageId === 'home' ?
         const words = t(`nav.${item.id}`).split(' ');
         const stacked = stackFaq && item.id === 'faq' && words.length === 2;
         return (
-          <a class={stacked ? 'nav-stacked' : undefined} href={pagePath(item.id, lang)}>
+          <a class={stacked ? 'nav-stacked' : undefined} href={pagePath(item.id, lang)} aria-current={item.id === pageId ? 'page' : undefined}>
             {stacked ? <>{words[0]}<br />{words[1]}</> : t(`nav.${item.id}`)}
           </a>
         );
@@ -85,7 +85,7 @@ const bookHref = pageId === 'spaces' ? '#espacios-vistazo' : pageId === 'home' ?
     </a>
   </div>
   {navItems.map((item) => (
-    <a href={pagePath(item.id, lang)}>{t(`nav.${item.id}`)}</a>
+    <a href={pagePath(item.id, lang)} aria-current={item.id === pageId ? 'page' : undefined}>{t(`nav.${item.id}`)}</a>
   ))}
   {!isBook && <a href={bookHref} class="mobile-nav-cta" data-info-open="reservar-choice">{t('nav.book')}</a>}
   <div class="mobile-nav-langs">
