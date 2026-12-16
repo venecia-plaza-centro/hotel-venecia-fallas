@@ -6,6 +6,7 @@
  */
 import { FALLAS, SITE, type Locale } from '../consts';
 import { dictFor } from '../i18n/ui';
+import { withoutCatering } from './catering';
 import { pagePath } from '../i18n/pages';
 import { EMAIL_COPY, HOTEL_RECIPIENTS, LANG_NAME, deliver, esc, formatDate, money } from './email';
 import type { Space } from './spaces';
@@ -243,7 +244,7 @@ function customerHtml(data: SpaceBookingEmail): string {
           </td></tr>
           <tr><td style="padding:22px 28px 0">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF5E4;border-left:4px solid #C9A246;border-radius:6px">
-              <tr><td style="padding:16px 20px;font-size:15px;line-height:1.65;color:#1B2A4A;font-weight:bold">${copy.early}</td></tr>
+              <tr><td style="padding:16px 20px;font-size:15px;line-height:1.65;color:#1B2A4A;font-weight:bold">${withoutCatering(copy.early)}</td></tr>
             </table>
           </td></tr>
           ${data.catering ? `<tr><td style="padding:14px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBFAF6;border-left:4px solid #1B2A4A;border-radius:6px"><tr><td style="padding:14px 20px;font-size:14px;line-height:1.65;color:#1B2A4A">${copy.cateringNote}</td></tr></table></td></tr>` : ''}
@@ -302,7 +303,7 @@ function customerText(data: SpaceBookingEmail): string {
     ...rows.map(([k, v]) => `${k}: ${v.replace(/ /g, ' ')}`),
     `${t['book.summary.total']}: ${money(data.total, data.lang)} · ${copy.vat}`,
     '',
-    copy.early,
+    withoutCatering(copy.early),
     '',
     ...(data.catering ? [copy.cateringNote, ''] : []),
     base.arrival,

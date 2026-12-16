@@ -5,6 +5,7 @@ import { useT } from '../../i18n/ui';
 import { getRooms } from '../../lib/airtable';
 import { GUEST_OPTIONS } from '../../lib/booking';
 import { getSpaces } from '../../lib/spaces';
+import { CATERING_ACTIVE } from '../../lib/catering';
 import { FALLAS as F } from '../../consts';
 import GoldRule from '../GoldRule.astro';
 import Icon from '../Icon.astro';
@@ -159,7 +160,7 @@ const HERO_POSTER = '/video/hero-mascleta-poster.webp';
             <li>{t('home.choice.spaces.line')}</li>
             <li>{fill(t('home.choice.spaces.max'), { min: minCap, max: maxCap })}</li>
             <li>{t('roomcard.bath')}</li>
-            <li class="pick-incl">{t('home.choice.spaces.incl')}</li>
+            {CATERING_ACTIVE && <li class="pick-incl">{t('home.choice.spaces.incl')}</li>}
           </ul>
           <span class="pick-price" set:html={fill(t('home.choice.spaces.price'), { price: `<strong>${money(minSpacePrice)}</strong>` })} />
           <span class="pick-btn">{t('home.choice.spaces.cta')} <Icon name="arrow-right" size={14} /></span>

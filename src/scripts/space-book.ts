@@ -94,7 +94,7 @@ function init() {
   const cateringMin = () => offer?.cateringMin ?? 10;
   /** Comensales elegidos (1..aforo) o 0 si no se contrata catering. */
   const cateringGuests = () => {
-    if (!offer || !cateringPrice() || !catOn.checked) return 0;
+    if (!offer || !catBox || !cateringPrice() || !catOn.checked) return 0;
     return Math.min(offer.capacity, Math.max(cateringMin(), Math.floor(Number(catN.value)) || cateringMin()));
   };
   function renderRecap() {
@@ -111,14 +111,17 @@ function init() {
     catN.value = String(Math.min(offer!.capacity, Math.max(cateringMin(), Math.floor(v) || cateringMin())));
     renderRecap();
   }
-  catOn.addEventListener('change', () => {
-    catOptions.hidden = !catOn.checked;
-    renderRecap();
-  });
-  $('#catering-minus').addEventListener('click', () => setCateringN(Number(catN.value) - 1));
-  $('#catering-plus').addEventListener('click', () => setCateringN(Number(catN.value) + 1));
-  catN.addEventListener('input', renderRecap);
-  catN.addEventListener('change', () => setCateringN(Number(catN.value)));
+  // Con el catering oculto (lib/catering.ts) el bloque no está en la página.
+  if (catBox) {
+    catOn.addEventListener('change', () => {
+      catOptions.hidden = !catOn.checked;
+      renderRecap();
+    });
+    $('#catering-minus').addEventListener('click', () => setCateringN(Number(catN.value) - 1));
+    $('#catering-plus').addEventListener('click', () => setCateringN(Number(catN.value) + 1));
+    catN.addEventListener('input', renderRecap);
+    catN.addEventListener('change', () => setCateringN(Number(catN.value)));
+  }
 
   function renderDays() {
     const box = $('#space-days');
@@ -236,7 +239,7 @@ function init() {
         `<strong>${fmt('spaces.card.whole', { n: offer.capacity })}</strong><br />` +
         `${T['spaces.info.hours.l']}: ${fmt('spaces.info.hours.t', { start: cfg.accessStart, end: cfg.accessEnd }).replace(/\.$/, '')} · ${vat()}`;
       if (!offer.days.some((d) => d.available)) setErr('space-err-date', T['spaces.book.soldout']);
-      if (cateringPrice() > 0) {
+      if (catBox && cateringPrice() > 0) {
         $('#catering-price').textContent = fmt('spaces.catering.price', { price: money(cateringPrice()) });
         $('#catering-hint').textContent =
           cateringMin() >= offer.capacity ? fmt('spaces.glance.people', { n: offer.capacity }) : fmt('spaces.catering.guests.hint', { min: cateringMin(), n: offer.capacity });

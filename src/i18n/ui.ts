@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, type Locale } from '../consts';
+import { withoutCatering } from '../lib/catering';
 
 /**
  * Diccionario de textos de interfaz.
@@ -2166,10 +2167,11 @@ const DICTS: Record<Locale, Dict> = {
 /** t('clave', lang) — cae a ES si falta la traducción. */
 export function useT(lang: Locale) {
   const dict = DICTS[lang] ?? {};
-  return (key: string): string => dict[key] ?? DICTS[DEFAULT_LOCALE][key] ?? key;
+  return (key: string): string => withoutCatering(dict[key] ?? DICTS[DEFAULT_LOCALE][key] ?? key);
 }
 
 /** Diccionario completo de un idioma: ES como base + traducciones encima. */
 export function dictFor(lang: Locale): Dict {
-  return { ...DICTS[DEFAULT_LOCALE], ...(DICTS[lang] ?? {}) };
+  const dict = { ...DICTS[DEFAULT_LOCALE], ...(DICTS[lang] ?? {}) };
+  return Object.fromEntries(Object.entries(dict).map(([key, text]) => [key, withoutCatering(text)]));
 }

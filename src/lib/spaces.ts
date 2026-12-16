@@ -11,6 +11,7 @@
  * Airtable no está conectado, la tabla no existe todavía o falla.
  */
 import { getSpaceRows, type SpaceRow } from './airtable';
+import { CATERING_ACTIVE } from './catering';
 
 export interface Space {
   /** Id del registro en la tabla `Espacios` de Airtable (vacío con los datos de ejemplo). */
@@ -102,7 +103,9 @@ export function mergeSpaceRows(rows: SpaceRow[] | null): Space[] {
 
 /** `fresh` = leer Airtable en directo (al reservar y al confirmar un pago). */
 export async function getSpaces(opts: { fresh?: boolean } = {}): Promise<Space[]> {
-  return mergeSpaceRows(await getSpaceRows(opts));
+  const spaces = mergeSpaceRows(await getSpaceRows(opts));
+  // Catering oculto: como si ningún espacio lo ofreciera (ver lib/catering.ts).
+  return CATERING_ACTIVE ? spaces : spaces.map((s) => ({ ...s, cateringPrice: 0 }));
 }
 
 /** Comensales del catering: del mínimo (10, o 8 en el 602) hasta el aforo del espacio. */
