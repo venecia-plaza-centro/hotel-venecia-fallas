@@ -116,7 +116,8 @@ const es: Dict = {
 
   // mascletas
   'nav.spaces': 'Espacios',
-  'meta.spaces.title': 'Espacios privados con vistas a la Plaza del Ayuntamiento · Hotel Venecia',
+  'meta.spaces.title': 'Espacios privados para Fallas en Valencia · Mascletà',
+  'seo.spaces.line': 'Alquiler de espacios privados para las Fallas en Valencia, en la Plaza del Ayuntamiento',
   'meta.spaces.desc': 'Alquile un espacio privado entero con vistas a la Plaza del Ayuntamiento de València para ver la mascletà de Fallas 2027: de 10 a 40 m², hasta 20 personas, baño privado, de 13:00 a 15:00 h.',
   'spaces.h1': 'Espacios privados para la mascletà',
   'spaces.lead': 'Descubra nuestros espacios privados {br}con vistas privilegiadas a la Plaza del Ayuntamiento, {br}perfectos para disfrutar de una experiencia diferente en pleno corazón de Valencia.',
@@ -249,7 +250,7 @@ const es: Dict = {
   'gallery.meta.desc':
     'Fotos de la mascletà de Fallas vista desde los balcones privados del Hotel Venecia Plaza Centro, en la Plaza del Ayuntamiento de València.',
   'gallery.lead': 'Así se vive la mascletà desde nuestros balcones privados, frente a la Plaza del Ayuntamiento.',
-  'meta.rooms.desc': 'Elija su balcón privado sobre la Plaza del Ayuntamiento para ver la mascletà de Fallas 2027: habitaciones con balcón para hasta 4 personas, baño privado y Snack Pack incluido.',
+  'meta.rooms.desc': 'Elija su balcón privado sobre la Plaza del Ayuntamiento de València para ver la mascletà de Fallas 2027: habitaciones con balcón para hasta 4 personas, baño privado y Snack Pack incluido.',
   'meta.mascletas.desc':
     'Calendario de las mascletàs de Fallas 2027: todos los días a las 14:00, del 1 al 19 de marzo, en la Plaza del Ayuntamiento de València, junto al hotel.',
   'meta.faq.desc':
@@ -390,7 +391,8 @@ const es: Dict = {
   'book.done.home': 'Volver al inicio',
 
   'book.meta.title': 'Reservar balcón para la mascletà · Hotel Venecia Plaza Centro',
-  'meta.rooms.title': 'Balcones privados para la mascletà · Hotel Venecia',
+  'meta.rooms.title': 'Balcones para Fallas en Valencia: alquiler para la mascletà',
+  'seo.rooms.line': 'Alquiler de balcones para las Fallas en Valencia, en la Plaza del Ayuntamiento',
   'meta.mascletas.title': 'Calendario de mascletàs 2027 en Valencia · Hotel Venecia',
   'meta.faq.title': 'Preguntas frecuentes: balcón para la mascletà · Hotel Venecia',
   'book.meta.desc':
@@ -447,7 +449,8 @@ const es: Dict = {
   'legal.legalnotice.h1': 'Aviso legal',
 
   // meta
-  'meta.home.title': 'Balcones y espacios para la mascletà · Fallas 2027 · Hotel Venecia',
+  'meta.home.title': 'Balcones y espacios para Fallas en Valencia · Mascletà 2027',
+  'seo.home.line': 'Alquiler de balcones y espacios para las Fallas en Valencia, en la Plaza del Ayuntamiento',
   'meta.home.desc':
     'Reserve online un balcón o alquile un espacio privado para ver la mascletà de Fallas 2027 en la Plaza del Ayuntamiento de València. Hotel Venecia Plaza Centro.',
 };
@@ -549,7 +552,8 @@ const en: Dict = {
   'rooms.intro': 'Experience the mascletàs front row from a private balcony over the square. Every balcony is part of a real hotel room, with a private bathroom: an exclusive space for your group, with spectacular views so you don’t miss a moment.',
 
   'nav.spaces': 'Spaces',
-  'meta.spaces.title': 'Private spaces overlooking Plaza del Ayuntamiento · Hotel Venecia',
+  'meta.spaces.title': 'Private spaces for Fallas in Valencia · Mascletà',
+  'seo.spaces.line': 'Private space rental for Fallas in Valencia, on Plaza del Ayuntamiento',
   'meta.spaces.desc': 'Rent a whole private space overlooking Plaza del Ayuntamiento in València to watch the Fallas 2027 mascletà: from 10 to 40 m², up to 20 guests, private bathroom, from 13:00 to 15:00.',
   'spaces.h1': 'Private spaces for the mascletà',
   'spaces.lead': 'Discover our private spaces {br}with privileged views over Plaza del Ayuntamiento, {br}perfect for enjoying a different kind of experience in the very heart of Valencia.',
@@ -681,7 +685,7 @@ const en: Dict = {
   'gallery.meta.desc':
     'Photos of the Fallas mascletà seen from the private balconies of Hotel Venecia Plaza Centro, on València’s Plaza del Ayuntamiento.',
   'gallery.lead': 'This is how the mascletà feels from our private balconies, right on the Plaza del Ayuntamiento.',
-  'meta.rooms.desc': 'Choose your private balcony over Plaza del Ayuntamiento to watch the Fallas 2027 mascletà: rooms with a balcony for up to 4 guests, private bathroom and Snack Pack included.',
+  'meta.rooms.desc': 'Choose your private balcony over Plaza del Ayuntamiento in València to watch the Fallas 2027 mascletà: rooms with a balcony for up to 4 guests, private bathroom and Snack Pack included.',
   'meta.mascletas.desc':
     'Fallas 2027 mascletà calendar: every day at 2:00 pm from 1 to 19 March in València’s Plaza del Ayuntamiento, right next to the hotel.',
   'meta.faq.desc':
@@ -818,7 +822,8 @@ const en: Dict = {
   'book.done.home': 'Back to home',
 
   'book.meta.title': 'Book a balcony for the mascletà · Hotel Venecia Plaza Centro',
-  'meta.rooms.title': 'Private balconies for the mascletà · Hotel Venecia',
+  'meta.rooms.title': 'Balcony rental for Fallas in Valencia: see the mascletà',
+  'seo.rooms.line': 'Balcony rental for Fallas in Valencia, on Plaza del Ayuntamiento',
   'meta.mascletas.title': 'Mascletà 2027 schedule in València · Hotel Venecia',
   'meta.faq.title': 'FAQ: balcony for the mascletà · Hotel Venecia',
   'book.meta.desc':
@@ -872,7 +877,8 @@ const en: Dict = {
   'legal.privacy.h1': 'Privacy policy',
   'legal.legalnotice.h1': 'Legal notice',
 
-  'meta.home.title': 'Balconies and private spaces for the mascletà · Fallas 2027 · Hotel Venecia',
+  'meta.home.title': 'Balconies and private spaces for Fallas in Valencia · Mascletà 2027',
+  'seo.home.line': 'Balcony and private space rental for Fallas in Valencia, on Plaza del Ayuntamiento',
   'meta.home.desc':
     'Book a balcony online or rent a private space to watch the Fallas 2027 mascletà on València’s Plaza del Ayuntamiento. Hotel Venecia Plaza Centro.',
 };
@@ -974,7 +980,8 @@ const it: Dict = {
   'rooms.intro': 'Viva le mascletàs in prima fila da un balcone privato sulla piazza. Ogni balcone fa parte di una camera reale dell’hotel, con bagno privato: uno spazio esclusivo per il suo gruppo, con viste spettacolari per non perdere nemmeno un momento.',
 
   'nav.spaces': 'Spazi',
-  'meta.spaces.title': 'Spazi privati sulla Plaza del Ayuntamiento · Hotel Venecia',
+  'meta.spaces.title': 'Spazi privati per le Fallas a Valencia · Mascletà',
+  'seo.spaces.line': 'Affitto di spazi privati per le Fallas a Valencia, in Plaza del Ayuntamiento',
   'meta.spaces.desc': 'Affitti uno spazio privato intero con vista su Plaza del Ayuntamiento a València per vedere la mascletà delle Fallas 2027: da 10 a 40 m², fino a 20 persone, bagno privato, dalle 13:00 alle 15:00.',
   'spaces.h1': 'Spazi privati per la mascletà',
   'spaces.lead': 'Scopra i nostri spazi privati {br}con una vista privilegiata su Plaza del Ayuntamiento, {br}perfetti per vivere un’esperienza diversa nel cuore di Valencia.',
@@ -1106,7 +1113,7 @@ const it: Dict = {
   'gallery.meta.desc':
     'Foto della mascletà delle Fallas viste dai balconi privati dell’Hotel Venecia Plaza Centro, in Plaza del Ayuntamiento a València.',
   'gallery.lead': 'Così si vive la mascletà dai nostri balconi privati, affacciati sulla Plaza del Ayuntamiento.',
-  'meta.rooms.desc': 'Scelga il suo balcone privato sulla Plaza del Ayuntamiento per vedere la mascletà delle Fallas 2027: camere con balcone fino a 4 persone, bagno privato e Snack Pack incluso.',
+  'meta.rooms.desc': 'Scelga il suo balcone privato sulla Plaza del Ayuntamiento a València per vedere la mascletà delle Fallas 2027: camere con balcone fino a 4 persone, bagno privato e Snack Pack incluso.',
   'meta.mascletas.desc':
     'Calendario delle mascletà delle Fallas 2027: tutti i giorni alle 14:00, dall’1 al 19 marzo, in Plaza del Ayuntamiento a València, accanto all’hotel.',
   'meta.faq.desc':
@@ -1244,7 +1251,8 @@ const it: Dict = {
   'book.done.home': 'Torna alla home',
 
   'book.meta.title': 'Prenota un balcone per la mascletà · Hotel Venecia Plaza Centro',
-  'meta.rooms.title': 'Balconi privati per la mascletà · Hotel Venecia',
+  'meta.rooms.title': 'Balconi in affitto per le Fallas a Valencia: la mascletà',
+  'seo.rooms.line': 'Affitto di balconi per le Fallas a Valencia, in Plaza del Ayuntamiento',
   'meta.mascletas.title': 'Calendario mascletà 2027 a València · Hotel Venecia',
   'meta.faq.title': 'Domande frequenti: balcone per la mascletà · Hotel Venecia',
   'book.meta.desc':
@@ -1298,7 +1306,8 @@ const it: Dict = {
   'legal.privacy.h1': 'Informativa sulla privacy',
   'legal.legalnotice.h1': 'Note legali',
 
-  'meta.home.title': 'Balconi e spazi privati per la mascletà · Fallas 2027 · Hotel Venecia',
+  'meta.home.title': 'Balconi e spazi privati per le Fallas a Valencia · Mascletà 2027',
+  'seo.home.line': 'Affitto di balconi e spazi privati per le Fallas a Valencia, in Plaza del Ayuntamiento',
   'meta.home.desc':
     'Prenoti online un balcone o affitti uno spazio privato per vedere la mascletà delle Fallas 2027 in Plaza del Ayuntamiento a València. Hotel Venecia Plaza Centro.',
 };
@@ -1400,7 +1409,8 @@ const fr: Dict = {
   'rooms.intro': 'Vivez les mascletàs aux premières loges depuis un balcon privé sur la place. Chaque balcon fait partie d’une vraie chambre de l’hôtel, avec salle de bain privée : un espace exclusif pour votre groupe, avec des vues spectaculaires pour ne rien manquer.',
 
   'nav.spaces': 'Espaces',
-  'meta.spaces.title': 'Espaces privés sur la Plaza del Ayuntamiento · Hôtel Venecia',
+  'meta.spaces.title': 'Espaces privés pour les Fallas à Valence · Mascletà',
+  'seo.spaces.line': 'Location d’espaces privés pour les Fallas à Valence, Plaza del Ayuntamiento',
   'meta.spaces.desc': 'Louez un espace privé entier avec vue sur la Plaza del Ayuntamiento à València pour voir la mascletà des Fallas 2027 : de 10 à 40 m², jusqu’à 20 personnes, salle de bain privée, de 13h00 à 15h00.',
   'spaces.h1': 'Espaces privés pour la mascletà',
   'spaces.lead': 'Découvrez nos espaces privés {br}avec une vue privilégiée sur la Plaza del Ayuntamiento, {br}parfaits pour vivre une expérience différente en plein cœur de Valence.',
@@ -1532,7 +1542,7 @@ const fr: Dict = {
   'gallery.meta.desc':
     'Photos de la mascletà des Fallas vue depuis les balcons privés de l’Hôtel Venecia Plaza Centro, sur la Plaza del Ayuntamiento de València.',
   'gallery.lead': 'Voici comment on vit la mascletà depuis nos balcons privés, face à la Plaza del Ayuntamiento.',
-  'meta.rooms.desc': 'Choisissez votre balcon privé sur la Plaza del Ayuntamiento pour voir la mascletà des Fallas 2027 : chambres avec balcon jusqu’à 4 personnes, salle de bain privée et Snack Pack inclus.',
+  'meta.rooms.desc': 'Choisissez votre balcon privé sur la Plaza del Ayuntamiento à València pour voir la mascletà des Fallas 2027 : chambres avec balcon jusqu’à 4 personnes, salle de bain privée et Snack Pack inclus.',
   'meta.mascletas.desc':
     'Calendrier des mascletàs des Fallas 2027 : tous les jours à 14h00, du 1er au 19 mars, sur la Plaza del Ayuntamiento de València, à côté de l’hôtel.',
   'meta.faq.desc':
@@ -1670,7 +1680,8 @@ const fr: Dict = {
   'book.done.home': "Retour à l'accueil",
 
   'book.meta.title': 'Réserver un balcon pour la mascletà · Hôtel Venecia Plaza Centro',
-  'meta.rooms.title': 'Balcons privés pour la mascletà · Hôtel Venecia',
+  'meta.rooms.title': 'Location de balcons pour les Fallas à Valence : la mascletà',
+  'seo.rooms.line': 'Location de balcons pour les Fallas à Valence, Plaza del Ayuntamiento',
   'meta.mascletas.title': 'Calendrier des mascletàs 2027 à València · Hôtel Venecia',
   'meta.faq.title': 'Questions fréquentes : balcon pour la mascletà · Hôtel Venecia',
   'meta.contact.title': 'Nous contacter · Hôtel Venecia Plaza Centro · Fallas 2027',
@@ -1725,7 +1736,8 @@ const fr: Dict = {
   'legal.privacy.h1': 'Politique de confidentialité',
   'legal.legalnotice.h1': 'Mentions légales',
 
-  'meta.home.title': 'Balcons et espaces privés pour la mascletà · Fallas 2027 · Hôtel Venecia',
+  'meta.home.title': 'Balcons et espaces privés pour les Fallas à Valence · Mascletà 2027',
+  'seo.home.line': 'Location de balcons et d’espaces privés pour les Fallas à Valence, Plaza del Ayuntamiento',
   'meta.home.desc':
     'Réservez en ligne un balcon ou louez un espace privé pour voir la mascletà des Fallas 2027 sur la Plaza del Ayuntamiento de València. Hôtel Venecia Plaza Centro.',
 };
@@ -1827,7 +1839,8 @@ const de: Dict = {
   'rooms.intro': 'Erleben Sie die Mascletàs in der ersten Reihe von einem privaten Balkon zum Platz. Jeder Balkon gehört zu einem echten Hotelzimmer mit eigenem Bad: ein exklusiver Raum für Ihre Gruppe, mit spektakulärem Blick, damit Ihnen kein Moment entgeht.',
 
   'nav.spaces': 'Räume',
-  'meta.spaces.title': 'Private Räume an der Plaza del Ayuntamiento · Hotel Venecia',
+  'meta.spaces.title': 'Private Räume zu den Fallas in Valencia · Mascletà',
+  'seo.spaces.line': 'Private Räume mieten zu den Fallas in Valencia, an der Plaza del Ayuntamiento',
   'meta.spaces.desc': 'Mieten Sie einen ganzen privaten Raum mit Blick auf die Plaza del Ayuntamiento in València, um die Mascletà der Fallas 2027 zu erleben: 10 bis 40 m², bis zu 20 Personen, eigenes Bad, 13:00 bis 15:00 Uhr.',
   'spaces.h1': 'Private Räume für die Mascletà',
   'spaces.lead': 'Entdecken Sie unsere privaten Räume {br}mit privilegiertem Blick auf die Plaza del Ayuntamiento – {br}perfekt für ein außergewöhnliches Erlebnis im Herzen von Valencia.',
@@ -1959,7 +1972,7 @@ const de: Dict = {
   'gallery.meta.desc':
     'Fotos der Fallas-Mascletà von den privaten Balkonen des Hotels Venecia Plaza Centro an der Plaza del Ayuntamiento in València.',
   'gallery.lead': 'So erleben Sie die Mascletà von unseren privaten Balkonen aus, direkt an der Plaza del Ayuntamiento.',
-  'meta.rooms.desc': 'Wählen Sie Ihren privaten Balkon an der Plaza del Ayuntamiento, um die Mascletà der Fallas 2027 zu erleben: Zimmer mit Balkon für bis zu 4 Personen, eigenes Bad und Snack Pack inklusive.',
+  'meta.rooms.desc': 'Wählen Sie Ihren privaten Balkon an der Plaza del Ayuntamiento in València, um die Mascletà der Fallas 2027 zu erleben: Zimmer mit Balkon für bis zu 4 Personen, eigenes Bad und Snack Pack inklusive.',
   'meta.mascletas.desc':
     'Mascletà-Kalender der Fallas 2027: täglich um 14:00 Uhr vom 1. bis 19. März auf der Plaza del Ayuntamiento in València, direkt neben dem Hotel.',
   'meta.faq.desc':
@@ -2097,7 +2110,8 @@ const de: Dict = {
   'book.done.home': 'Zurück zur Startseite',
 
   'book.meta.title': 'Balkon für die Mascletà buchen · Hotel Venecia Plaza Centro',
-  'meta.rooms.title': 'Private Balkone für die Mascletà · Hotel Venecia',
+  'meta.rooms.title': 'Balkon mieten zu den Fallas in Valencia: die Mascletà',
+  'seo.rooms.line': 'Balkone mieten zu den Fallas in Valencia, an der Plaza del Ayuntamiento',
   'meta.mascletas.title': 'Mascletà-Kalender 2027 in València · Hotel Venecia',
   'meta.faq.title': 'Häufige Fragen: Balkon für die Mascletà · Hotel Venecia',
   'book.meta.desc':
@@ -2151,7 +2165,8 @@ const de: Dict = {
   'legal.privacy.h1': 'Datenschutzerklärung',
   'legal.legalnotice.h1': 'Impressum',
 
-  'meta.home.title': 'Balkone und private Räume für die Mascletà · Fallas 2027 · Hotel Venecia',
+  'meta.home.title': 'Balkone und private Räume zu den Fallas in Valencia · Mascletà 2027',
+  'seo.home.line': 'Balkone und private Räume mieten zu den Fallas in Valencia, an der Plaza del Ayuntamiento',
   'meta.home.desc':
     'Buchen Sie online einen Balkon oder mieten Sie einen privaten Raum, um die Fallas-Mascletà 2027 an der Plaza del Ayuntamiento in València zu erleben.',
 };

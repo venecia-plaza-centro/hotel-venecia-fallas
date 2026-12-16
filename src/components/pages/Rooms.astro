@@ -43,6 +43,7 @@ const maxCapacity = Math.max(...rooms.map((r) => r.capacity));
 
 <section class="section" id="balcones-lista-sec">
   <div class="container">
+    <h2 class="seo-line">{t('seo.rooms.line')}</h2>
     <div class="rooms-list" id="balcones-lista">
       {rooms.map((r) => <RoomCard room={r} lang={lang} />)}
     </div>
