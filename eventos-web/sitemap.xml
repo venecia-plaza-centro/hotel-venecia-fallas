@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://eventos.hotelvenecia.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eventos.hotelvenecia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eventos.hotelvenecia.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://eventos.hotelvenecia.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eventos.hotelvenecia.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eventos.hotelvenecia.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eventos.hotelvenecia.com/"/>
+  </url>
+  <url>
+    <loc>https://eventos.hotelvenecia.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eventos.hotelvenecia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eventos.hotelvenecia.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://eventos.hotelvenecia.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eventos.hotelvenecia.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eventos.hotelvenecia.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eventos.hotelvenecia.com/"/>
+  </url>
+  <url>
+    <loc>https://eventos.hotelvenecia.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eventos.hotelvenecia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eventos.hotelvenecia.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://eventos.hotelvenecia.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eventos.hotelvenecia.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eventos.hotelvenecia.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eventos.hotelvenecia.com/"/>
+  </url>
+  <url>
+    <loc>https://eventos.hotelvenecia.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eventos.hotelvenecia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eventos.hotelvenecia.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://eventos.hotelvenecia.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eventos.hotelvenecia.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eventos.hotelvenecia.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eventos.hotelvenecia.com/"/>
+  </url>
+  <url>
+    <loc>https://eventos.hotelvenecia.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eventos.hotelvenecia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eventos.hotelvenecia.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://eventos.hotelvenecia.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eventos.hotelvenecia.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eventos.hotelvenecia.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eventos.hotelvenecia.com/"/>
+  </url>
+</urlset>

@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Eventi · Hotel Venecia Plaza Centro</title>
+<title>Eventi e sale private a Valencia · Hotel Venecia Plaza Centro</title>
+<meta name="description" content="Balconi per la mascletà e sale private per feste, riunioni ed eventi in Plaza del Ayuntamiento a Valencia. Richieda un preventivo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotel Venecia Plaza Centro">
+<meta property="og:title" content="Eventi e sale private a Valencia · Hotel Venecia Plaza Centro">
+<meta property="og:description" content="Balconi per la mascletà e sale private per feste, riunioni ed eventi in Plaza del Ayuntamiento a Valencia. Richieda un preventivo.">
+<meta property="og:url" content="https://eventos.hotelvenecia.com/it/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://eventos.hotelvenecia.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
@@ -297,6 +307,23 @@ section{padding:68px 0}section[id]{scroll-margin-top:40px}
 @media(max-width:600px){.q{padding:26px 20px 24px}.q .row{grid-template-columns:1fr}}
 
 
+/* Colaboraciones: formulario plegado y discreto encima del pie */
+.colab{background:var(--cream);padding:0 0 34px;text-align:center}
+.colab .wrap{max-width:720px}
+.colab details{border-top:1px solid rgba(201,162,70,.38)}
+.colab summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 0 0}
+.colab summary::-webkit-details-marker{display:none}
+.colab summary .ck{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.colab summary strong{font-family:var(--ff-display);font-size:19px;color:var(--navy)}
+.colab summary::after{content:'+';font-size:24px;line-height:1;color:var(--gold);margin-top:4px}
+.colab details[open] summary::after{content:'−'}
+.colab summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.colab .q{box-shadow:none;border:1px solid var(--cream-dark);margin-top:18px}
+.colab .colab-lead{margin:0 0 22px;text-align:center;font-size:15px;color:var(--text-mid)}
+.colab .acepto{display:flex;gap:10px;align-items:flex-start;margin-bottom:18px;font-size:14px;cursor:pointer}
+.colab .acepto input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.colab .acepto a{color:var(--navy);text-decoration:underline}
+.colab .q .send .btn{min-width:220px}
 .hotelweb{background:var(--cream);border-top:1px solid var(--cream-dark);padding:44px 0}
 .hotelweb a.hw{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
 .hotelweb img{width:84px;height:84px;object-fit:contain;transition:transform .3s var(--ease)}
@@ -605,11 +632,44 @@ section:not(.contact) h2 em{background:linear-gradient(110deg,#C9A246 0%,#C9A246
   </div>
 </section>
 
+<section class="colab" id="colaboraciones">
+  <div class="wrap">
+    <details>
+      <summary><span class="ck">Collaborazioni</span><strong>Vuole collaborare con noi?</strong></summary>
+      <form class="q colab-f" id="colab-f" novalidate>
+        <p class="colab-lead">Creator e marchi: ci racconti la sua proposta.</p>
+        <div class="row">
+          <div><label class="lab" for="c-nombre">Nome</label><input id="c-nombre" type="text" autocomplete="name" required data-linea></div>
+          <div><label class="lab" for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required data-linea></div>
+        </div>
+        <div class="row">
+          <div><label class="lab" for="c-tel">Telefono <span class="opt">(facoltativo)</span></label><input id="c-tel" type="tel" autocomplete="tel" data-linea></div>
+          <div><label class="lab" for="c-tipo">Tipo di collaborazione</label><select id="c-tipo" required data-linea><option value="">Scelga un’opzione</option><option>Alloggio</option><option>Eventi</option><option>Altra proposta</option></select></div>
+        </div>
+        <div class="row">
+          <div><label class="lab" for="c-ig">Instagram <span class="opt">(se ce l’ha)</span></label><input id="c-ig" type="text" placeholder="@utente" data-linea></div>
+          <div><label class="lab" for="c-tt">TikTok <span class="opt">(se ce l’ha)</span></label><input id="c-tt" type="text" placeholder="@utente" data-linea></div>
+        </div>
+        <div class="row one">
+          <div><label class="lab" for="c-fecha">Data prevista <span class="opt">(se la sa)</span></label><input id="c-fecha" type="date" data-linea></div>
+        </div>
+        <div class="row one">
+          <div><label class="lab" for="c-info">Informazioni aggiuntive <span class="opt">(facoltativo)</span></label><textarea id="c-info" maxlength="1000" data-linea></textarea></div>
+        </div>
+        <label class="acepto"><input type="checkbox" id="c-ok" required><span>Ho letto e accetto l’<a href="https://hotelvenecia.com/politica-privacidad.html?lang=it" target="_blank" rel="noopener">informativa sulla privacy</a>.</span></label>
+        <p class="err">Inserisca nome, un’email valida e il tipo di collaborazione, e accetti l’informativa sulla privacy.</p>
+        <div class="send"><button type="button" class="btn" id="c-send">Invia proposta</button></div>
+        <p class="note">Si aprirà la sua email con il messaggio già pronto: basta inviarlo. Se ha un media kit, lo alleghi. Non si apre? Scriva a eventos@hotelvenecia.com.</p>
+      </form>
+    </details>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div><a class="flogo" href="./" aria-label="Torna su"><img src="../img/logo-hotel-venecia.png" alt="Hotel Venecia Plaza Centro"></a><strong>Hotel <b>Venecia</b> Plaza Centro</strong>Plaza del Ayuntamiento, 3 · 46002 Valencia</div>
     <div><strong>Eventi</strong><a href="#fallas">Fallas 2027</a><a href="#proximos">Prossimi eventi</a><a href="#tu-evento">Il suo evento</a></div>
-    <div><strong>Note legali</strong><a href="#">Condizioni di prenotazione</a><a href="#">Privacy</a><a href="#">Note legali</a></div>
+    <div><strong>Legal</strong><!--<a href="#">Condizioni di prenotazione</a>--><a href="https://hotelvenecia.com/politica-privacidad.html?lang=it" target="_blank" rel="noopener">Privacy</a><a href="https://hotelvenecia.com/aviso-legal.html?lang=it" target="_blank" rel="noopener">Note legali</a></div>
     <div class="copy">© 2026 Hotel Venecia Plaza Centro · eventos.hotelvenecia.com</div>
   </div>
 </footer>
@@ -806,6 +866,24 @@ document.querySelectorAll('a.brand, a.flogo').forEach(function(a){
   b.addEventListener('click',function(e){ e.stopPropagation(); set(!d.classList.contains('open')); });
   document.addEventListener('click',function(e){ if(!d.contains(e.target)) set(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.classList.contains('open')){ set(false); b.focus(); } });
+})();
+// Colaboraciones: abre el correo del visitante con la propuesta ya escrita (la web no guarda ni envía nada).
+(function(){
+  var f=document.getElementById('colab-f'); if(!f) return;
+  if(location.hash==='#colaboraciones') f.parentNode.open=true;
+  var err=f.querySelector('.err');
+  function faltan(){ return [].slice.call(f.querySelectorAll('[required]')).filter(function(e){ return e.type==='checkbox'?!e.checked:!e.value.trim()||!e.checkValidity() }) }
+  f.addEventListener('submit',function(e){ e.preventDefault() });
+  f.addEventListener('input',function(){ if(!faltan().length) err.classList.remove('on') });
+  document.getElementById('c-send').addEventListener('click',function(){
+    var mal=faltan(); err.classList.toggle('on',mal.length>0); if(mal.length){ mal[0].focus(); return }
+    var sep=document.documentElement.lang==='fr'?' : ':': ';
+    var L=[].slice.call(f.querySelectorAll('[data-linea]')).filter(function(e){return e.value.trim()}).map(function(e){
+      var v=e.value.trim(); if(e.type==='date') v=v.split('-').reverse().join('/');
+      return '• '+f.querySelector('label[for='+e.id+']').firstChild.textContent.trim()+sep+v;
+    });
+    location.href='mailto:eventos@hotelvenecia.com?subject='+encodeURIComponent('Proposta di collaborazione · Hotel Venecia')+'&body='+encodeURIComponent('Buongiorno, vorrei proporre una collaborazione con l’Hotel Venecia.\n\n'+L.join('\n'));
+  });
 })();
 </script>
 </body>
