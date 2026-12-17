@@ -2,7 +2,9 @@
 // Envía las propuestas del formulario de colaboraciones a eventos@hotelvenecia.com a través de Resend.
 // La clave de Resend NO va aquí ni en el repositorio: se lee del fichero eventos-clave.php que está
 // dos carpetas por encima de esta, fuera de public_html (ver LEEME.md).
-// Abrir enviar.php en el navegador dice si está preparado, sin enviar nada: {"listo":true}.
+// Abrir enviar.php en el navegador dice si está preparado, sin enviar nada: {"listo":true,...}. Si no lo está,
+// lo que salga en false es lo que falla: archivo (no encuentra eventos-clave.php), clave (no hay una re_... dentro),
+// curl (PHP sin la extensión) o registro (no puede escribir en esa carpeta).
 
 declare(strict_types=1);
 ini_set('display_errors', '0');
@@ -33,14 +35,55 @@ function campo(array $datos, string $nombre, int $maximo, bool $variasLineas = f
     return $corte[0] ?? '';
 }
 
+// Se busca hacia arriba (nunca en esta carpeta, que es pública), porque la ruta real cambia según el hosting.
 $carpeta = dirname(__DIR__, 2);
-$contenido = (string) @file_get_contents($carpeta . '/eventos-clave.php');
+$leido = false;
+for ($sube = dirname(__DIR__), $i = 0; $i < 5 && $leido === false && $sube !== dirname($sube); $sube = dirname($sube), $i++) {
+    foreach ([$sube, $sube . '/domains/hotelvenecia.com'] as $posible) {
+        // Además del nombre exacto, se admite con un espacio, mayúsculas, otro guion o un .txt de más.
+        $nombres = ['eventos-clave.php'];
+        foreach ((array) @scandir($posible) as $n) {
+            if (is_string($n) && strpos(preg_replace('/[^a-z]/', '', strtolower($n)), 'eventosclave') === 0) {
+                $nombres[] = $n;
+            }
+        }
+        foreach ($nombres as $n) {
+            $leido = @file_get_contents($posible . '/' . $n);
+            if ($leido !== false) {
+                $carpeta = $posible;
+                break 2;
+            }
+        }
+    }
+}
+$contenido = (string) $leido;
 $clave = preg_match('/re_[A-Za-z0-9_]{10,}/', $contenido, $hallada) ? $hallada[0] : '';
 $registro = $carpeta . '/eventos-envios.json';
 
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($metodo === 'GET') {
-    salir(200, ['listo' => $clave !== '' && function_exists('curl_init') && (is_writable($registro) || is_writable($carpeta))]);
+    $estado = [
+        'archivo' => $leido !== false,
+        'clave' => $clave !== '',
+        'curl' => function_exists('curl_init'),
+        'registro' => is_writable($registro) || is_writable($carpeta),
+    ];
+    // Solo si no aparece el archivo: desde dónde se busca (sin el nombre de usuario del hosting).
+    $pista = [];
+    if ($leido === false) {
+        $sinUsuario = function ($ruta) {
+            return preg_replace('#/home/[^/:]+#', '~', (string) $ruta);
+        };
+        $vistos = @scandir($carpeta);
+        $pista = [
+            'web' => $sinUsuario(__DIR__),
+            'limite' => $sinUsuario(ini_get('open_basedir')),
+            'puede_listar' => $vistos !== false,
+            'parecidos' => array_values(preg_grep('/clave|event/i', $vistos ?: [])),
+            'total' => count($vistos ?: []),
+        ];
+    }
+    salir(200, ['listo' => !in_array(false, $estado, true)] + $estado + $pista);
 }
 if ($metodo !== 'POST') {
     salir(405, ['ok' => false]);
