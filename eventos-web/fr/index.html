@@ -324,6 +324,13 @@ section{padding:68px 0}section[id]{scroll-margin-top:40px}
 .colab .acepto input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--navy)}
 .colab .acepto a{color:var(--navy);text-decoration:underline}
 .colab .q .send .btn{min-width:220px}
+.colab .q .send .btn:disabled{opacity:.55;cursor:wait}
+.colab .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.colab .ok,.colab .fallo{display:none;margin:0 0 16px;text-align:center;font-size:14.5px;font-weight:600;max-width:none}
+.colab .ok{color:#2e6b3f}
+.colab .fallo{color:#b3261e}
+.colab .fallo a{color:var(--navy);text-decoration:underline}
+.colab .ok.on,.colab .fallo.on{display:block}
 .hotelweb{background:var(--cream);border-top:1px solid var(--cream-dark);padding:44px 0}
 .hotelweb a.hw{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
 .hotelweb img{width:84px;height:84px;object-fit:contain;transition:transform .3s var(--ease)}
@@ -636,19 +643,20 @@ section:not(.contact) h2 em{background:linear-gradient(110deg,#C9A246 0%,#C9A246
   <div class="wrap">
     <details>
       <summary><span class="ck">Collaborations</span><strong>Envie de collaborer avec nous ?</strong></summary>
-      <form class="q colab-f" id="colab-f" novalidate>
+      <form class="q colab-f" id="colab-f" method="post" novalidate>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir<input id="c-web" type="text" tabindex="-1" autocomplete="off"></label></div>
         <p class="colab-lead">Créateurs de contenu et marques : présentez-nous votre projet.</p>
         <div class="row">
-          <div><label class="lab" for="c-nombre">Nom</label><input id="c-nombre" type="text" autocomplete="name" required data-linea></div>
-          <div><label class="lab" for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" required data-linea></div>
+          <div><label class="lab" for="c-nombre">Nom</label><input id="c-nombre" type="text" maxlength="100" autocomplete="name" required data-linea></div>
+          <div><label class="lab" for="c-email">E-mail</label><input id="c-email" type="email" maxlength="150" autocomplete="email" required data-linea></div>
         </div>
         <div class="row">
-          <div><label class="lab" for="c-tel">Téléphone <span class="opt">(facultatif)</span></label><input id="c-tel" type="tel" autocomplete="tel" data-linea></div>
-          <div><label class="lab" for="c-tipo">Type de collaboration</label><select id="c-tipo" required data-linea><option value="">Choisissez une option</option><option>Hébergement</option><option>Événements</option><option>Autre projet</option></select></div>
+          <div><label class="lab" for="c-tel">Téléphone <span class="opt">(facultatif)</span></label><input id="c-tel" type="tel" maxlength="40" autocomplete="tel" data-linea></div>
+          <div><label class="lab" for="c-tipo">Type de collaboration</label><select id="c-tipo" required data-linea><option value="">Choisissez une option</option><option value="Alojamiento">Hébergement</option><option value="Eventos">Événements</option><option value="Otra propuesta">Autre projet</option></select></div>
         </div>
         <div class="row">
-          <div><label class="lab" for="c-ig">Instagram <span class="opt">(si vous en avez un)</span></label><input id="c-ig" type="text" placeholder="@pseudo" data-linea></div>
-          <div><label class="lab" for="c-tt">TikTok <span class="opt">(si vous en avez un)</span></label><input id="c-tt" type="text" placeholder="@pseudo" data-linea></div>
+          <div><label class="lab" for="c-ig">Instagram <span class="opt">(si vous en avez un)</span></label><input id="c-ig" type="text" maxlength="80" placeholder="@pseudo" data-linea></div>
+          <div><label class="lab" for="c-tt">TikTok <span class="opt">(si vous en avez un)</span></label><input id="c-tt" type="text" maxlength="80" placeholder="@pseudo" data-linea></div>
         </div>
         <div class="row one">
           <div><label class="lab" for="c-fecha">Date envisagée <span class="opt">(si vous la connaissez)</span></label><input id="c-fecha" type="date" data-linea></div>
@@ -658,8 +666,10 @@ section:not(.contact) h2 em{background:linear-gradient(110deg,#C9A246 0%,#C9A246
         </div>
         <label class="acepto"><input type="checkbox" id="c-ok" required><span>J’ai lu et j’accepte la <a href="https://hotelvenecia.com/politica-privacidad.html?lang=fr" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
         <p class="err">Indiquez votre nom, un e-mail valide et le type de collaboration, puis acceptez la politique de confidentialité.</p>
-        <div class="send"><button type="button" class="btn" id="c-send">Envoyer la proposition</button></div>
-        <p class="note">Votre messagerie s’ouvrira avec le message déjà rédigé : il suffit de l’envoyer. Joignez votre media kit si vous en avez un. Rien ne s’ouvre ? Écrivez à eventos@hotelvenecia.com.</p>
+        <p class="ok" id="c-hecho" role="status">Proposition envoyée ! Merci, nous vous répondrons par e-mail.</p>
+        <p class="fallo" id="c-fallo" role="alert">Nous n’avons pas pu l’envoyer depuis le site. <a id="c-mail" href="mailto:eventos@hotelvenecia.com">Envoyez-la depuis votre messagerie</a>.</p>
+        <div class="send"><button type="submit" class="btn" id="c-send" data-enviando="Envoi…">Envoyer la proposition</button></div>
+        <p class="note">Si vous avez un media kit, collez son lien dans « Informations complémentaires ». Vous pouvez aussi écrire à eventos@hotelvenecia.com.</p>
       </form>
     </details>
   </div>
@@ -867,22 +877,34 @@ document.querySelectorAll('a.brand, a.flogo').forEach(function(a){
   document.addEventListener('click',function(e){ if(!d.contains(e.target)) set(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.classList.contains('open')){ set(false); b.focus(); } });
 })();
-// Colaboraciones: abre el correo del visitante con la propuesta ya escrita (la web no guarda ni envía nada).
+// Colaboraciones: la propuesta se envía desde el servidor (enviar.php). Si falla, se ofrece mandarla desde el correo del visitante.
 (function(){
   var f=document.getElementById('colab-f'); if(!f) return;
   if(location.hash==='#colaboraciones') f.parentNode.open=true;
-  var err=f.querySelector('.err');
+  var err=f.querySelector('.err'), hecho=document.getElementById('c-hecho'), fallo=document.getElementById('c-fallo');
+  var boton=document.getElementById('c-send'), texto=boton.textContent, inicio=Date.now();
+  function v(id){ return document.getElementById(id).value.trim() }
   function faltan(){ return [].slice.call(f.querySelectorAll('[required]')).filter(function(e){ return e.type==='checkbox'?!e.checked:!e.value.trim()||!e.checkValidity() }) }
-  f.addEventListener('submit',function(e){ e.preventDefault() });
-  f.addEventListener('input',function(){ if(!faltan().length) err.classList.remove('on') });
-  document.getElementById('c-send').addEventListener('click',function(){
-    var mal=faltan(); err.classList.toggle('on',mal.length>0); if(mal.length){ mal[0].focus(); return }
+  function correo(){
     var sep=document.documentElement.lang==='fr'?' : ':': ';
     var L=[].slice.call(f.querySelectorAll('[data-linea]')).filter(function(e){return e.value.trim()}).map(function(e){
-      var v=e.value.trim(); if(e.type==='date') v=v.split('-').reverse().join('/');
-      return '• '+f.querySelector('label[for='+e.id+']').firstChild.textContent.trim()+sep+v;
+      var t=e.value.trim(); if(e.type==='date') t=t.split('-').reverse().join('/'); if(e.options) t=e.options[e.selectedIndex].text;
+      return '• '+f.querySelector('label[for='+e.id+']').firstChild.textContent.trim()+sep+t;
     });
-    location.href='mailto:eventos@hotelvenecia.com?subject='+encodeURIComponent('Proposition de collaboration · Hotel Venecia')+'&body='+encodeURIComponent('Bonjour, je souhaite proposer une collaboration à l’Hotel Venecia.\n\n'+L.join('\n'));
+    return 'mailto:eventos@hotelvenecia.com?subject='+encodeURIComponent('Proposition de collaboration · Hotel Venecia')+'&body='+encodeURIComponent('Bonjour, je souhaite proposer une collaboration à l’Hotel Venecia.\n\n'+L.join('\n'));
+  }
+  f.addEventListener('input',function(){ hecho.classList.remove('on'); if(!faltan().length) err.classList.remove('on') });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var mal=faltan(); err.classList.toggle('on',mal.length>0); if(mal.length){ mal[0].focus(); return }
+    hecho.classList.remove('on'); fallo.classList.remove('on');
+    boton.disabled=true; boton.textContent=boton.getAttribute('data-enviando');
+    var datos={nombre:v('c-nombre'),email:v('c-email'),tel:v('c-tel'),tipo:v('c-tipo'),instagram:v('c-ig'),tiktok:v('c-tt'),fecha:v('c-fecha'),info:v('c-info'),web:v('c-web'),acepto:true,ms:Date.now()-inicio,idioma:document.documentElement.lang};
+    fetch('/enviar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)})
+      .then(function(r){ return r.json() })
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); hecho.classList.add('on') })
+      .catch(function(){ document.getElementById('c-mail').href=correo(); fallo.classList.add('on') })
+      .then(function(){ boton.disabled=false; boton.textContent=texto });
   });
 })();
 </script>
