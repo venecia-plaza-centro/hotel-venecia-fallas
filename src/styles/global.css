@@ -946,7 +946,8 @@ h1, h2, h3 { font-family: var(--ff-display); font-weight: 700; line-height: 1.15
 .lightbox::backdrop { background: rgba(8, 14, 30, .94); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
 .lb-fig { grid-column: 2; margin: 0; height: 100%; display: grid; place-items: center; padding: 56px 0; min-width: 0; }
-.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); user-select: none; }
+/* El alto máximo va en unidades de pantalla (menos el hueco de arriba y abajo): con un porcentaje, las fotos más cuadradas (4:3) se salían de la pantalla y se veían cortadas. */
+.lb-img { max-width: 100%; max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); user-select: none; }
 .lb-img.contain { background: #fff; padding: 12px; }
 .lb-close, .lb-nav {
   position: absolute; z-index: 2; display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .35);
@@ -962,6 +963,7 @@ h1, h2, h3 { font-family: var(--ff-display); font-weight: 700; line-height: 1.15
 @media (max-width: 640px) {
   .lightbox[open] { grid-template-columns: 0 minmax(0, 1fr) 0; }
   .lb-fig { padding: 64px 8px; }
+  .lb-img { max-height: calc(100vh - 128px); max-height: calc(100dvh - 128px); }
   .lb-nav { top: auto; bottom: 10px; transform: none; width: 42px; height: 42px; }
   .lb-prev { left: 14px; }
   .lb-next { right: 14px; }
