@@ -164,7 +164,7 @@ const jsonLd = JSON.stringify({
 
           <div class="space-photo">
             <div class="space-gallery" data-gallery data-index="0">
-              <div class="stage">
+              <div class="stage" style={s.extraPhoto ? `--foto2: url(/images/espacios/${s.number}/foto2-800.webp)` : undefined}>
                 <img
                   class="cover on"
                   src={`/images/espacios/${s.number}/foto-1600.webp`}
@@ -178,7 +178,7 @@ const jsonLd = JSON.stringify({
                 />
                 {s.extraPhoto && (
                   <img
-                    class="cover"
+                    class="cover fit"
                     src={`/images/espacios/${s.number}/foto2-1600.webp`}
                     srcset={`/images/espacios/${s.number}/foto2-800.webp 800w, /images/espacios/${s.number}/foto2-1600.webp 1600w`}
                     sizes="(min-width: 960px) 560px, 92vw"
@@ -334,6 +334,11 @@ const jsonLd = JSON.stringify({
   .space-gallery .stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
   .space-gallery .stage img.on { opacity: 1; }
   .space-gallery img.cover { object-fit: cover; }
+  /* La foto 2 es más cuadrada que el marco 16:9: se ve entera (sin recortar arriba y abajo) sobre un fondo difuminado de la misma foto. */
+  .space-gallery img.fit { object-fit: contain; }
+  .space-gallery .stage::before { content: ''; position: absolute; inset: -24px; background: var(--foto2) center / cover; filter: blur(18px); opacity: 0; transition: opacity .3s; }
+  .space-gallery .stage:has(img.fit.on)::before { opacity: 1; }
+  article.is-soldout .space-gallery .stage::before { filter: blur(18px) grayscale(.4) brightness(.94); }
   .space-gallery .stage img.contain { object-fit: contain; padding: 10px; background: #fff; }
   .space-gallery .thumbs { display: flex; justify-content: center; gap: 10px; }
   .space-gallery .thumb { flex: 0 1 104px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-soft); cursor: pointer; }
