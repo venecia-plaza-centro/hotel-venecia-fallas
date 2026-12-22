@@ -231,6 +231,11 @@ section{padding:68px 0}section[id]{scroll-margin-top:40px}
 .soon p{max-width:300px;margin:12px auto 24px;color:var(--text-mid)}
 @media(max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+/* Próximos eventos: con menos de tres tarjetas (las pasadas se quitan solas) quedan centradas. */
+#proximos .grid3{display:flex;flex-wrap:wrap;justify-content:center}
+#proximos .grid3 .card{width:calc((100% - 56px)/3)}
+@media(max-width:980px){#proximos .grid3 .card{width:calc((100% - 28px)/2)}}
+@media(max-width:640px){#proximos .grid3 .card{width:100%}}
 
 /* tu evento */
 .own{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
@@ -481,13 +486,13 @@ section:not(.contact) h2 em{background:linear-gradient(110deg,#C9A246 0%,#C9A246
       <button class="chip" data-f="cultura">Cultura y gastronomía</button>
     </div>
     <div class="grid3">
-      <article class="card" data-c="bienestar">
+      <article class="card" data-c="bienestar" data-fin="2026-12-08">
         <div class="ph"><span class="tag">Bienestar</span><div class="date"><b>7–8</b><span>Dic</span></div><img src="img/pilates-coronas.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
         <div class="body"><h3>Pilates &amp; coronas navideñas</h3><p>Disfruta de una sesión de pilates de la mano de Bloomfit y crea tu propia corona de flores navideña.</p>
         <div class="pills"><span class="pill">7 dic · 17–20 h</span><span class="pill">8 dic · 10–13 h y 17–20 h</span></div>
         <div class="foot"><span class="price"><b>55 €</b>por persona</span><a class="btn" href="#contacto">Reservar</a></div></div>
       </article>
-      <article class="card soldout" data-c="bienestar">
+      <article class="card soldout" data-c="bienestar" data-fin="2026-12-09">
         <div class="ph"><span class="tag">Bienestar</span><div class="date"><b>09</b><span>Dic</span></div><img src="img/spicy-pilates.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
         <div class="body"><h3>Spicy pilates &amp; Brunch by Brutal cafe</h3><p>Una sesión de pilates con sorpresas de bienvenida y un delicioso postentreno con brunch y bebidas de la mano de Brutal Valencia.</p>
         <div class="pills"><span class="pill">11:00 h</span><span class="pill">17:00 h (English Class)</span><span class="pill">19:00 h</span></div>
@@ -685,6 +690,25 @@ section:not(.contact) h2 em{background:linear-gradient(110deg,#C9A246 0%,#C9A246
 </footer>
 
 <script>
+// Eventos con fecha: cada tarjeta lleva data-fin="AAAA-MM-DD" (su último día) y se quita sola al día siguiente, hora de Valencia.
+// Las tarjetas sin fecha se quedan siempre; si no quedara ninguna, se ocultan «Próximos eventos» y sus enlaces. Va antes del cuestionario, que saca sus opciones de estas tarjetas.
+(function(){
+  var sec=document.getElementById('proximos'); if(!sec) return;
+  var ahora=new Date(), p={};
+  try{ new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(ahora).forEach(function(x){p[x.type]=x.value}) }catch(e){ return }
+  var hoy=p.year+'-'+p.month+'-'+p.day;
+  [].slice.call(sec.querySelectorAll('.card[data-fin]')).forEach(function(c){ if(c.getAttribute('data-fin')<hoy) c.remove() });
+  [].slice.call(sec.querySelectorAll('.chip:not([data-f=all])')).forEach(function(b){
+    if(!sec.querySelector('.card[data-c~="'+b.getAttribute('data-f')+'"]')) b.style.display='none';
+  });
+  // Con una sola categoría los filtros no sirven de nada.
+  if(sec.querySelectorAll('.chip:not([data-f=all]):not([style*="none"])').length<2) document.getElementById('chips').style.display='none';
+  if(!sec.querySelector('.card')){
+    sec.style.display='none';
+    [].slice.call(document.querySelectorAll('a[href="#proximos"]')).forEach(function(a){ a.style.display='none' });
+  }
+})();
+
 document.getElementById('chips').addEventListener('click',e=>{
   const b=e.target.closest('.chip'); if(!b) return;
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
